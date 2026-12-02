@@ -318,8 +318,8 @@ MonoBehaviour:
   walkSpeed: 3
   runSpeed: 6
   onlyFlipWhenGrounded: 1
-  flipSfx: {fileID: 8300000, guid: 865c0618c545c85499d5f38921274292, type: 3}
-  flipVolume: 0.8
+  flipSfx: {fileID: 8300000, guid: 1246ce8bbe4dbfd48a4945d83f316854, type: 3}
+  flipVolume: 1
   pitchRange: {x: 0.95, y: 1.05}
   groundCheck: {fileID: 181670503}
   groundRadius: 0.15
@@ -726,8 +726,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5312e98eceaf5842a66024d5085f290, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hazard
-  hitSfx: {fileID: 8300000, guid: 0c98af1d623caeb4ead8a17de38bc4de, type: 3}
-  volume: 1
+  hitSfx: {fileID: 8300000, guid: 64e185d5f0ccc4b458518836a28428e5, type: 3}
+  volume: 0.3
 --- !u!114 &187033427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1343,8 +1343,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5312e98eceaf5842a66024d5085f290, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hazard
-  hitSfx: {fileID: 0}
-  volume: 1
+  hitSfx: {fileID: 8300000, guid: 64e185d5f0ccc4b458518836a28428e5, type: 3}
+  volume: 0.3
 --- !u!19719996 &326136759
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -8666,8 +8666,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5312e98eceaf5842a66024d5085f290, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hazard
-  hitSfx: {fileID: 0}
-  volume: 1
+  hitSfx: {fileID: 8300000, guid: 64e185d5f0ccc4b458518836a28428e5, type: 3}
+  volume: 0.3
 --- !u!19719996 &1297958427
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -9145,8 +9145,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5312e98eceaf5842a66024d5085f290, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hazard
-  hitSfx: {fileID: 8300000, guid: 0c98af1d623caeb4ead8a17de38bc4de, type: 3}
-  volume: 1
+  hitSfx: {fileID: 8300000, guid: 64e185d5f0ccc4b458518836a28428e5, type: 3}
+  volume: 0.3
 --- !u!19719996 &1479203458
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -9644,7 +9644,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicManager
   backsound: {fileID: 8300000, guid: cf46321efbf372646a1927ccd9de4bbd, type: 3}
-  volume: 0.4
+  volume: 1
 --- !u!82 &1820625787
 AudioSource:
   m_ObjectHideFlags: 0
