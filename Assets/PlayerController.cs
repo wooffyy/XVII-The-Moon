@@ -15,6 +15,11 @@ public class PlayerController : MonoBehaviour
     [Header("Gravity Flip")]
     public bool onlyFlipWhenGrounded = true;
 
+    [Header("Audio")]
+    public AudioClip flipSfx;                 // file suara angin
+    [Range(0f, 1f)] public float flipVolume = 0.8f;
+    public Vector2 pitchRange = new Vector2(0.95f, 1.05f);
+
     [Header("Ground Check")]
     public Transform groundCheck;
     public float groundRadius = 0.15f;
@@ -26,7 +31,7 @@ public class PlayerController : MonoBehaviour
     PlayerRespawn respawn;
     float resetHeld;
     bool resetDone;
-
+    AudioSource audioSource;
     Rigidbody2D rb;
     Animator anim;
     SpriteRenderer sr;
@@ -46,6 +51,10 @@ public class PlayerController : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         baseGravity = rb.gravityScale;
         respawn = GetComponent<PlayerRespawn>();
+
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
     }
 
     void Update()
@@ -54,22 +63,22 @@ public class PlayerController : MonoBehaviour
         if (kb == null) return;
 
         // Hold R to reset the level
-    if (kb.rKey.isPressed)
-    {
-        resetHeld += Time.deltaTime;
-        if (!resetDone && resetHeld >= resetHoldTime)
+        if (kb.rKey.isPressed)
         {
-            resetDone = true;   // only fires once per hold
-            respawn.Die();
+            resetHeld += Time.deltaTime;
+            if (!resetDone && resetHeld >= resetHoldTime)
+            {
+                resetDone = true;   // only fires once per hold
+                respawn.Die();
+            }
         }
-    }
         else
-    {
-        resetHeld = 0f;
-        resetDone = false;
-    }
+        {
+            resetHeld = 0f;
+            resetDone = false;
+        }
         moveInput = 0f;
-        if (kb.aKey.isPressed || kb.leftArrowKey.isPressed)  moveInput -= 1f;
+        if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) moveInput -= 1f;
         if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) moveInput += 1f;
 
         running = kb.leftShiftKey.isPressed;
@@ -92,6 +101,7 @@ public class PlayerController : MonoBehaviour
         if (flipPressed && (isGrounded || !onlyFlipWhenGrounded))
         {
             FlipGravity();
+            PlayFlipSfx();                         // <-- tambahan
             OnSpaceFlip?.Invoke(transform.position);
         }
 
@@ -135,5 +145,11 @@ public class PlayerController : MonoBehaviour
         Vector3 s = transform.localScale;
         s.y = Mathf.Abs(s.y);
         transform.localScale = s;
+    }
+    void PlayFlipSfx()
+    {
+        if (flipSfx == null) return;
+        audioSource.pitch = Random.Range(pitchRange.x, pitchRange.y);
+        audioSource.PlayOneShot(flipSfx, flipVolume);
     }
 }
