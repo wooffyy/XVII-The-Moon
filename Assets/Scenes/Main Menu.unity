@@ -3218,6 +3218,8 @@ MonoBehaviour:
   settingsPanel: {fileID: 48810308}
   settingsMenuUI: {fileID: 48810310}
   settingsReturnButton: {fileID: 354612236}
+  cutsceneSceneName: OpeningCutscene
+  gameplaySceneName: Player
 --- !u!1 &1247982743
 GameObject:
   m_ObjectHideFlags: 0

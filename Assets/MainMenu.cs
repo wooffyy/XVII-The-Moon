@@ -13,8 +13,16 @@ public class MainMenu : MonoBehaviour
     [Header("Navigation Focus")]
     [SerializeField] private GameObject settingsReturnButton;
 
+    [Header("Scene Flow")]
+    [SerializeField] private string cutsceneSceneName = "OpeningCutscene";
+    [SerializeField] private string gameplaySceneName = "Player";
+
+    private bool isStartingGame;
+
     private void Start()
     {
+        isStartingGame = false;
+
         if (settingsPanel != null)
             settingsPanel.SetActive(false);
 
@@ -36,7 +44,26 @@ public class MainMenu : MonoBehaviour
 
     public void PlayGame()
     {
-        SceneManager.LoadSceneAsync(1);
+        if (isStartingGame) return;
+        isStartingGame = true;
+
+        OpeningCutsceneController.RequestCutsceneForNewGame();
+
+        if (!string.IsNullOrEmpty(cutsceneSceneName) && Application.CanStreamedLevelBeLoaded(cutsceneSceneName))
+        {
+            SceneManager.LoadSceneAsync(cutsceneSceneName);
+            return;
+        }
+
+        Debug.LogWarning($"[MainMenu] Cutscene scene '{cutsceneSceneName}' is not in Build Settings. Falling back to '{gameplaySceneName}'.");
+        if (!string.IsNullOrEmpty(gameplaySceneName) && Application.CanStreamedLevelBeLoaded(gameplaySceneName))
+        {
+            SceneManager.LoadSceneAsync(gameplaySceneName);
+        }
+        else
+        {
+            SceneManager.LoadSceneAsync(1);
+        }
     }
 
     public void OpenSettings()
