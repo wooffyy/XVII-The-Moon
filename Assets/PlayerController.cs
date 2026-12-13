@@ -81,6 +81,13 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (PauseMenuController.ShouldBlockGameplayInput)
+        {
+            moveInput = 0f;
+            flipPressed = false;
+            return;
+        }
+
         var kb = Keyboard.current;
         if (kb == null) return;
 

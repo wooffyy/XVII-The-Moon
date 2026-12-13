@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(AudioSource))]
 public class MusicManager : MonoBehaviour
@@ -36,9 +37,46 @@ public class MusicManager : MonoBehaviour
     source.Play();
   }
 
+  void OnEnable()
+  {
+    if (Instance == this)
+    {
+      SceneManager.sceneLoaded += HandleSceneLoaded;
+    }
+  }
+
+  void OnDisable()
+  {
+    if (Instance == this)
+    {
+      SceneManager.sceneLoaded -= HandleSceneLoaded;
+    }
+  }
+
   void Start()
   {
     AssignMixerGroup();
+  }
+
+  void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+  {
+    if (source == null) return;
+
+    // Pause gameplay BGM on Main Menu / Cutscene to prevent overlapping with video audio;
+    // resume automatically when returning to gameplay (Player).
+    if (scene.name == "Main Menu" || scene.name == "OpeningCutscene")
+    {
+      source.Pause();
+    }
+    else if (!source.isPlaying && source.clip != null)
+    {
+      AssignMixerGroup();
+      source.UnPause();
+      if (!source.isPlaying)
+      {
+        source.Play();
+      }
+    }
   }
 
   void AssignMixerGroup()

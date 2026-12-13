@@ -21,6 +21,7 @@ public class MainMenu : MonoBehaviour
 
     private void Start()
     {
+        Time.timeScale = 1f;
         isStartingGame = false;
 
         if (settingsPanel != null)
