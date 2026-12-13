@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 [RequireComponent(typeof(AudioSource))]
 public class MusicManager : MonoBehaviour
@@ -8,6 +9,9 @@ public class MusicManager : MonoBehaviour
   [Header("Music")]
   public AudioClip backsound;
   [Range(0f, 1f)] public float volume = 0.4f;
+
+  [Header("Audio Mixer")]
+  [SerializeField] private AudioMixerGroup musicMixerGroup;
 
   AudioSource source;
 
@@ -24,11 +28,31 @@ public class MusicManager : MonoBehaviour
     DontDestroyOnLoad(gameObject);
 
     source = GetComponent<AudioSource>();
+    AssignMixerGroup();
     source.clip = backsound;
     source.loop = true;
     source.playOnAwake = false;
     source.volume = volume;
     source.Play();
+  }
+
+  void Start()
+  {
+    AssignMixerGroup();
+  }
+
+  void AssignMixerGroup()
+  {
+    if (source == null || source.outputAudioMixerGroup != null) return;
+
+    if (musicMixerGroup != null)
+    {
+      source.outputAudioMixerGroup = musicMixerGroup;
+    }
+    else if (AudioSettingsManager.Instance != null && AudioSettingsManager.Instance.MusicMixerGroup != null)
+    {
+      source.outputAudioMixerGroup = AudioSettingsManager.Instance.MusicMixerGroup;
+    }
   }
 
   public void SetVolume(float v)

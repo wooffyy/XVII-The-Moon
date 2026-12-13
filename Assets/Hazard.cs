@@ -19,8 +19,14 @@ public class Hazard : MonoBehaviour
     {
         if (hitSfx == null) return;
 
-        // Putar di posisi kamera supaya volumenya penuh.
-        // (Kalau diputar di posisi hazard, suara 3D bisa terdengar sangat pelan di game 2D)
+        // Route through AudioSettingsManager so hazard SFX obeys the SFX AudioMixer channel.
+        if (AudioSettingsManager.Instance != null)
+        {
+            AudioSettingsManager.Instance.PlaySfx(hitSfx, volume);
+            return;
+        }
+
+        // Fallback if AudioSettingsManager is not present in the scene.
         Vector3 pos = Camera.main != null ? Camera.main.transform.position : transform.position;
         AudioSource.PlayClipAtPoint(hitSfx, pos, volume);
     }

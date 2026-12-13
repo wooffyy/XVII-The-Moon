@@ -321,6 +321,7 @@ MonoBehaviour:
   flipSfx: {fileID: 8300000, guid: 1246ce8bbe4dbfd48a4945d83f316854, type: 3}
   flipVolume: 1
   pitchRange: {x: 0.95, y: 1.05}
+  sfxMixerGroup: {fileID: 382025232877355884, guid: f9ea95381d1e2334cb8f54b44eb219b7, type: 2}
   groundCheck: {fileID: 181670503}
   groundRadius: 0.15
   groundLayer:
@@ -7477,6 +7478,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &731390406
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4763221951248268879, guid: deca8d91cd01e2f46b2e6f2bd6096fc0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4763221951248268879, guid: deca8d91cd01e2f46b2e6f2bd6096fc0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4763221951248268879, guid: deca8d91cd01e2f46b2e6f2bd6096fc0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4763221951248268879, guid: deca8d91cd01e2f46b2e6f2bd6096fc0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4763221951248268879, guid: deca8d91cd01e2f46b2e6f2bd6096fc0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4763221951248268879, guid: deca8d91cd01e2f46b2e6f2bd6096fc0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4763221951248268879, guid: deca8d91cd01e2f46b2e6f2bd6096fc0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4763221951248268879, guid: deca8d91cd01e2f46b2e6f2bd6096fc0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4763221951248268879, guid: deca8d91cd01e2f46b2e6f2bd6096fc0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4763221951248268879, guid: deca8d91cd01e2f46b2e6f2bd6096fc0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5001818808917202960, guid: deca8d91cd01e2f46b2e6f2bd6096fc0, type: 3}
+      propertyPath: m_Name
+      value: AudioSettingsManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: deca8d91cd01e2f46b2e6f2bd6096fc0, type: 3}
 --- !u!1 &739688609
 GameObject:
   m_ObjectHideFlags: 0
@@ -10019,6 +10077,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MusicManager
   backsound: {fileID: 8300000, guid: cf46321efbf372646a1927ccd9de4bbd, type: 3}
   volume: 1
+  musicMixerGroup: {fileID: 2176795353589202191, guid: f9ea95381d1e2334cb8f54b44eb219b7, type: 2}
 --- !u!82 &1820625787
 AudioSource:
   m_ObjectHideFlags: 0
@@ -10028,7 +10087,7 @@ AudioSource:
   m_GameObject: {fileID: 1820625785}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 2176795353589202191, guid: f9ea95381d1e2334cb8f54b44eb219b7, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
@@ -10849,3 +10908,4 @@ SceneRoots:
   - {fileID: 404918098}
   - {fileID: 1090187933}
   - {fileID: 1820625788}
+  - {fileID: 731390406}

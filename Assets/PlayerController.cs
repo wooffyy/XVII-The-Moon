@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -19,6 +20,7 @@ public class PlayerController : MonoBehaviour
     public AudioClip flipSfx;                 // file suara angin
     [Range(0f, 1f)] public float flipVolume = 0.8f;
     public Vector2 pitchRange = new Vector2(0.95f, 1.05f);
+    [SerializeField] private AudioMixerGroup sfxMixerGroup;
 
     [Header("Ground Check")]
     public Transform groundCheck;
@@ -55,6 +57,26 @@ public class PlayerController : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
+        AssignSfxMixerGroup();
+    }
+
+    void Start()
+    {
+        AssignSfxMixerGroup();
+    }
+
+    void AssignSfxMixerGroup()
+    {
+        if (audioSource == null || audioSource.outputAudioMixerGroup != null) return;
+
+        if (sfxMixerGroup != null)
+        {
+            audioSource.outputAudioMixerGroup = sfxMixerGroup;
+        }
+        else if (AudioSettingsManager.Instance != null && AudioSettingsManager.Instance.SfxMixerGroup != null)
+        {
+            audioSource.outputAudioMixerGroup = AudioSettingsManager.Instance.SfxMixerGroup;
+        }
     }
 
     void Update()
