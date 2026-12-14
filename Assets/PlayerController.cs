@@ -110,7 +110,7 @@ public class PlayerController : MonoBehaviour
         if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) moveInput -= 1f;
         if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) moveInput += 1f;
 
-        running = kb.leftShiftKey.isPressed;
+        running = kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed;
 
         if (kb.spaceKey.wasPressedThisFrame) flipPressed = true;
 
@@ -118,6 +118,8 @@ public class PlayerController : MonoBehaviour
         if (moveInput != 0f) sr.flipX = moveInput < 0f;
 
         anim.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
+
+        Debug.Log($"running={running}, speed={Mathf.Abs(rb.linearVelocity.x)}");
     }
 
     void FixedUpdate()
